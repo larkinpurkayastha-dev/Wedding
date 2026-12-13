@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F4ECE8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="J &amp; L">
 <title>Jackie & Larkin · October 2, 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -253,6 +259,21 @@ footer .sig{font-family:var(--serif); font-size:1.6rem; color:var(--river); disp
 .address span:not(.role){display:block}
 .maps{display:flex; flex-wrap:wrap; gap:.5rem}
 .k.star-church{background:#6E2A6E; clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+
+/* ---------- Add to Home Screen hint (iPhone Safari only) ---------- */
+.install-hint{
+  position:fixed; left:.75rem; right:.75rem; bottom:calc(env(safe-area-inset-bottom,0px) + .75rem); z-index:20;
+  max-width:420px; margin:0 auto; padding:.9rem 2.6rem .9rem 1rem;
+  background:var(--paper); color:var(--ink); border:1px solid var(--mist); border-radius:14px;
+  box-shadow:0 8px 28px rgba(74,22,34,.16); font-size:.92rem; line-height:1.45;
+}
+.install-hint[hidden]{display:none}
+.install-hint strong{font-family:var(--serif); font-weight:500; font-size:1.05rem; display:block; margin-bottom:.15rem}
+.install-hint .share{display:inline-block; width:1em; height:1.1em; vertical-align:-.15em; color:var(--river)}
+.install-hint button{
+  position:absolute; top:.45rem; right:.45rem; width:2rem; height:2rem; border:0; border-radius:999px;
+  background:transparent; color:var(--muted); font-size:1.3rem; line-height:1; cursor:pointer;
+}
 </style>
 </head>
 <body>
@@ -490,6 +511,12 @@ footer .sig{font-family:var(--serif); font-size:1.6rem; color:var(--river); disp
 </footer>
 <div class="band" aria-hidden="true"></div>
 
+<div class="install-hint" id="install-hint" role="dialog" aria-label="Add this site to your Home Screen" hidden>
+  <strong>Keep us on your Home Screen</strong>
+  Tap <svg class="share" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-label="Share"><path d="M8 11V1.5M4.5 5 8 1.5 11.5 5M5 7.5H3v9h10v-9h-2"/></svg> then <b>Add to Home Screen</b> to open the weekend details like an app, even offline.
+  <button type="button" aria-label="Dismiss">×</button>
+</div>
+
 <script>
 /* ---- Fill these in when the links exist. Empty links show as "opens soon". ---- */
 const LINKS = {
@@ -508,6 +535,26 @@ document.querySelectorAll("[data-link]").forEach(a => {
     a.setAttribute("aria-disabled", "true");
   }
 });
+
+/* ---- Home-screen app: offline support and the iPhone install hint ---- */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+(() => {
+  const hint = document.getElementById("install-hint");
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|GSA/.test(ua);
+  const installed = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem("jl-hint") === "1"; } catch (e) {}
+  if (!isIOS || !isSafari || installed || dismissed) return;
+  setTimeout(() => { hint.hidden = false; }, 2500);
+  hint.querySelector("button").addEventListener("click", () => {
+    hint.hidden = true;
+    try { localStorage.setItem("jl-hint", "1"); } catch (e) {}
+  });
+})();
 </script>
 </body>
 </html>
