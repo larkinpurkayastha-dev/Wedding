@@ -121,14 +121,6 @@ section{max-width:960px; margin:0 auto; padding:clamp(4rem,10vw,6.5rem) 1.25rem}
 .travel li{padding:.8rem 0; border-top:1px solid var(--line)}
 .travel strong{font-weight:600}
 
-/* cats */
-.cats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; max-width:560px; margin-top:1.5rem}
-.cats figure{margin:0; background:#fff; padding:.7rem .7rem 1rem; border-radius:3px; box-shadow:0 8px 24px rgba(43,26,20,.1); transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
-.cats figure:first-child{transform:rotate(-2deg)}
-.cats figure:last-child{transform:rotate(2deg); margin-top:1.2rem}
-.cats figure:hover,.cats figure:active{transform:rotate(0) scale(1.04)}
-.cats img{display:block; width:100%; height:auto}
-.cats figcaption{text-align:center; margin-top:.6rem; font-family:var(--serif); font-size:1.3rem}
 
 /* favorites */
 .favs{display:grid; gap:2rem; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -157,10 +149,6 @@ footer .sig{display:block; font-family:var(--serif); font-size:2rem; color:var(-
 
 
 /* visual cues */
-.hero{position:relative; overflow:hidden; padding-bottom:7.5rem}
-.skyline{position:absolute; left:0; right:0; bottom:-1px; width:100%; height:110px; fill:var(--orange-dk); opacity:.9}
-.js .skyline{transform:translateY(100%); transition:transform 1.6s cubic-bezier(.2,.9,.25,1) .9s}
-.js .ready .skyline{transform:none}
 .sched .rail{left:19px}
 .sched li.item{padding-left:3.6rem}
 .sched .dot{width:40px; height:40px; top:0; display:grid; place-items:center; color:var(--orange-dk); background:var(--blush); border-width:2px}
@@ -194,18 +182,12 @@ footer .sig{display:block; font-family:var(--serif); font-size:2rem; color:var(-
 .js .reveal.left{transform:translateX(-40px) rotate(-6deg)}
 .js .reveal.right{transform:translateX(40px) rotate(6deg)}
 .js .reveal.in{opacity:1; transform:none}
-.js .cats figure.reveal.in:first-child{transform:rotate(-2deg)}
-.js .cats figure.reveal.in:last-child{transform:rotate(2deg)}
-.js .cats figure.reveal.in:hover{transform:rotate(0) scale(1.04)}
 .js h2.reveal:not(.in)::after{transform:scaleX(0)}
 
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .js .ch,.js .reveal{opacity:1 !important; transform:none !important; animation:none !important; transition:none !important}
-  .js .cats figure:first-child{transform:rotate(-2deg) !important}
-  .js .cats figure:last-child{transform:rotate(2deg) !important}
   .pin{animation:none}
-  .js .skyline{transform:none; transition:none}
   .js .curtain{display:none}
 }
 </style>
@@ -234,7 +216,6 @@ footer .sig{display:block; font-family:var(--serif); font-size:2rem; color:var(-
     <p class="days-left"><b data-days>–</b> days to go</p>
     <a class="btn confetti-btn" data-link="rsvp" href="#rsvp">RSVP</a>
   </div>
-  <svg class="skyline" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 140V103H34V140ZM34 140V108H56V140ZM59 140V89H81V140ZM84 140V80H106V140ZM106 140V107H128V140ZM128 140V108H168V140ZM168 140V77H190V140ZM190 140V76H212V140ZM212 140V72H240V140ZM243 140V109H289V140ZM292 140V87H338V140ZM338 140V110H366V140ZM369 140V94H397V140ZM397 140V78H425V140ZM425 140V93H471V140ZM576 140V77H598V140ZM601 140V76H623V140ZM623 140V99H669V140ZM669 140V85H715V140ZM795 140V97H829V140ZM829 140V107H857V140ZM860 140V79H894V140ZM894 140V66H928V140ZM928 140V74H962V140ZM962 140V80H984V140ZM984 140V64H1012V140ZM1012 140V81H1040V140ZM1040 140V70H1062V140ZM1062 140V76H1108V140ZM1108 140V68H1142V140ZM1142 140V81H1188V140ZM1191 140V108H1231V140ZM470 140V100H560V140ZM482 140V78H548V140ZM492 140V56H538V140ZM500 140V40H530V140ZM507 140V28H523V140ZM514 28V2H516V28ZM696 140V70H748V140ZM704 140V48H740V140ZM708 48L722 18L736 48ZM712 40L722 26L732 40ZM721 20V2H723V20Z"/></svg>
 </header>
 
 <nav aria-label="Sections">
@@ -345,20 +326,10 @@ footer .sig{display:block; font-family:var(--serif); font-size:2rem; color:var(-
   <ul class="travel">
     <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-8-3 9-6-2-3 4v-5l9-6-11 5z"/></svg><div><strong>Flying in?</strong> LaGuardia is closest, about 15–20 minutes from the hotel by car.</div></li>
     <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/></svg><div><strong>By subway:</strong> the N or W to 39 Av–Dutch Kills, a few minutes' walk from BORO.</div></li>
-    <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M3 12h18"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg><div><strong>Between the two:</strong> a short drive, or the G train. Transportation details to come.</div></li>
+    <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M3 12h18"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg><div><strong>Getting to the church:</strong> we're planning shuttles from BORO to the church before the ceremony, and back to BORO right after. Times to come.</div></li>
   </ul>
 </section>
 
-<div class="band">
-<section id="cats">
-  <h2 class="reveal">The welcoming committee</h2>
-  <p class="reveal">Sasha and Sybbie won't be there, but they approve.</p>
-  <div class="cats">
-    <figure class="reveal left"><img src="cat-window.jpg" alt="Sasha, a white and tabby cat, sitting in a window" width="810" height="1080" loading="lazy"><figcaption>Sasha</figcaption></figure>
-    <figure class="reveal right" style="--d:.15s"><img src="cat-tote.jpg" alt="Sybbie, a fluffy tabby cat, sitting inside a pink tote bag" width="810" height="1080" loading="lazy"><figcaption>Sybbie</figcaption></figure>
-  </div>
-</section>
-</div>
 
 <section id="around">
   <h2 class="reveal">A few favorites</h2>
