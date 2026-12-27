@@ -99,6 +99,12 @@ section{max-width:960px; margin:0 auto; padding:clamp(4rem,10vw,6.5rem) 1.25rem}
 .stay .btn{background:#fff; color:var(--orange-dk); margin:.6rem 0 1rem}
 .stay .btn:hover{background:var(--ink); color:#fff}
 .stay .fine{font-size:.95rem; opacity:.9; margin:0}
+.stay .rates{list-style:none; margin:0 0 1rem; padding:0; max-width:30rem}
+.stay .rates li{display:flex; justify-content:space-between; gap:1rem; padding:.65rem 0; border-top:1px solid rgba(255,255,255,.35)}
+.stay .rates li:last-child{border-bottom:1px solid rgba(255,255,255,.35)}
+.stay .rates b{font-family:var(--serif); font-weight:400; font-size:1.5rem; line-height:1}
+.stay .fine{margin:0 0 .5rem}
+.stay .fine a{color:#fff}
 .stay .tbd{background:rgba(255,255,255,.25)}
 
 /* getting here */
@@ -259,10 +265,16 @@ footer .sig{display:block; font-family:var(--serif); font-size:2rem; color:var(-
   <h2 class="reveal">Stay with us</h2>
   <p class="lead reveal">We'd love for you to stay at the BORO Hotel, where the reception is.</p>
   <p class="reveal">We've reserved a block of rooms just for our guests, and we're really hoping to fill it. Staying there keeps everyone together for the whole weekend, and after the party you're just an elevator ride from bed.</p>
-  <p class="reveal">Please book by <span class="tbd">cutoff date</span>. Rooms are limited.</p>
+  <ul class="rates reveal">
+    <li><span>King or Queen</span><b>$339</b></li>
+    <li><span>King or Queen with balcony</span><b>$349</b></li>
+    <li><span>King with Manhattan view &amp; balcony</span><b>$399</b></li>
+  </ul>
+  <p class="reveal">Per night, plus tax and the hotel's $25 nightly fee. Please book by <strong>September 1, 2027</strong>. Rooms are limited, and after that date the rate isn't guaranteed.</p>
   <div class="reveal">
     <a class="btn confetti-btn" data-link="roomBlock" href="#stay">Book your room</a>
-    <p class="fine">Booking by phone? Mention the Jackie &amp; Larkin wedding.</p>
+    <p class="fine">Booking by phone? Call the hotel at <a href="tel:+17184331375">718-433-1375</a> and ask for the <strong>Larkin &amp; Jackie Wedding Block</strong>.</p>
+    <p class="fine">Check-in is at 3pm and check-out at noon. Free cancellation up to 72 hours before arrival. Kids 12 and under stay free.</p>
   </div>
 </section>
 </div>
