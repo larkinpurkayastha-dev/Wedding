@@ -155,6 +155,20 @@ footer .sig{display:block; font-family:var(--serif); font-size:2rem; color:var(-
 #confetti{position:fixed; inset:0; z-index:90; pointer-events:none}
 
 
+
+/* visual cues */
+.hero{position:relative; overflow:hidden; padding-bottom:7.5rem}
+.skyline{position:absolute; left:0; right:0; bottom:-1px; width:100%; height:110px; fill:var(--orange-dk); opacity:.9}
+.js .skyline{transform:translateY(100%); transition:transform 1.6s cubic-bezier(.2,.9,.25,1) .9s}
+.js .ready .skyline{transform:none}
+.sched .rail{left:19px}
+.sched li.item{padding-left:3.6rem}
+.sched .dot{width:40px; height:40px; top:0; display:grid; place-items:center; color:var(--orange-dk); background:var(--blush); border-width:2px}
+.sched .dot svg{width:22px; height:22px}
+.sched .lit .dot{color:#fff; transform:scale(1.08)}
+.travel li{display:flex; gap:.9rem; align-items:flex-start}
+.travel li > svg{flex:none; width:26px; height:26px; color:var(--orange-dk); margin-top:.1rem}
+
 /* curtain opening */
 .curtain{display:none}
 .js .curtain{position:fixed; inset:0; z-index:100; display:grid; place-items:center; cursor:pointer}
@@ -191,6 +205,7 @@ footer .sig{display:block; font-family:var(--serif); font-size:2rem; color:var(-
   .js .cats figure:first-child{transform:rotate(-2deg) !important}
   .js .cats figure:last-child{transform:rotate(2deg) !important}
   .pin{animation:none}
+  .js .skyline{transform:none; transition:none}
   .js .curtain{display:none}
 }
 </style>
@@ -219,6 +234,7 @@ footer .sig{display:block; font-family:var(--serif); font-size:2rem; color:var(-
     <p class="days-left"><b data-days>–</b> days to go</p>
     <a class="btn confetti-btn" data-link="rsvp" href="#rsvp">RSVP</a>
   </div>
+  <svg class="skyline" viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 140V103H34V140ZM34 140V108H56V140ZM59 140V89H81V140ZM84 140V80H106V140ZM106 140V107H128V140ZM128 140V108H168V140ZM168 140V77H190V140ZM190 140V76H212V140ZM212 140V72H240V140ZM243 140V109H289V140ZM292 140V87H338V140ZM338 140V110H366V140ZM369 140V94H397V140ZM397 140V78H425V140ZM425 140V93H471V140ZM576 140V77H598V140ZM601 140V76H623V140ZM623 140V99H669V140ZM669 140V85H715V140ZM795 140V97H829V140ZM829 140V107H857V140ZM860 140V79H894V140ZM894 140V66H928V140ZM928 140V74H962V140ZM962 140V80H984V140ZM984 140V64H1012V140ZM1012 140V81H1040V140ZM1040 140V70H1062V140ZM1062 140V76H1108V140ZM1108 140V68H1142V140ZM1142 140V81H1188V140ZM1191 140V108H1231V140ZM470 140V100H560V140ZM482 140V78H548V140ZM492 140V56H538V140ZM500 140V40H530V140ZM507 140V28H523V140ZM514 28V2H516V28ZM696 140V70H748V140ZM704 140V48H740V140ZM708 48L722 18L736 48ZM712 40L722 26L732 40ZM721 20V2H723V20Z"/></svg>
 </header>
 
 <nav aria-label="Sections">
@@ -237,22 +253,22 @@ footer .sig{display:block; font-family:var(--serif); font-size:2rem; color:var(-
   <h2 class="reveal">The weekend</h2>
   <ol class="sched">
     <li class="rail" aria-hidden="true"><b></b></li>
-    <li class="item reveal"><span class="dot"></span>
+    <li class="item reveal"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5h10l-5 7z"/><path d="M12 12v6M9 18h6"/></svg></span>
       <div class="day">Friday, October 1</div>
       <h3>Welcome drinks</h3>
       <p>Time and place to come. Casual and optional.</p>
     </li>
-    <li class="item reveal"><span class="dot"></span>
+    <li class="item reveal"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M10 4h4"/><path d="M6 21V11l6-5 6 5v10"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></svg></span>
       <div class="day">Saturday, October 2</div>
       <h3>Ceremony</h3>
       <p>St. Anthony of Padua Church, Greenpoint. Time to come.</p>
     </li>
-    <li class="item reveal"><span class="dot"></span>
+    <li class="item reveal"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l1.5 2.5L12 8l-1.5-2.5z"/></svg></span>
       <div class="day">Saturday, October 2</div>
       <h3>Reception</h3>
       <p>BORO Hotel, Long Island City. Food stations all night, then dancing. Come hungry.</p>
     </li>
-    <li class="item reveal"><span class="dot"></span>
+    <li class="item reveal"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/></svg></span>
       <div class="day">Sunday, October 3</div>
       <h3>Farewell brunch</h3>
       <p>Details to come.</p>
@@ -327,9 +343,9 @@ footer .sig{display:block; font-family:var(--serif); font-size:2rem; color:var(-
 </svg>
   </figure>
   <ul class="travel">
-    <li class="reveal"><strong>Flying in?</strong> LaGuardia is closest, about 15–20 minutes from the hotel by car.</li>
-    <li class="reveal"><strong>By subway:</strong> the N or W to 39 Av–Dutch Kills, a few minutes' walk from BORO.</li>
-    <li class="reveal"><strong>Between the two:</strong> a short drive, or the G train. Transportation details to come.</li>
+    <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 16l20-8-3 9-6-2-3 4v-5l9-6-11 5z"/></svg><div><strong>Flying in?</strong> LaGuardia is closest, about 15–20 minutes from the hotel by car.</div></li>
+    <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".8" fill="currentColor"/><circle cx="15" cy="14" r=".8" fill="currentColor"/></svg><div><strong>By subway:</strong> the N or W to 39 Av–Dutch Kills, a few minutes' walk from BORO.</div></li>
+    <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M3 12h18"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg><div><strong>Between the two:</strong> a short drive, or the G train. Transportation details to come.</div></li>
   </ul>
 </section>
 
@@ -414,6 +430,18 @@ document.querySelectorAll("[data-link]").forEach(a => {
 
 {
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Always open at the top, and keep in-page links out of the address bar */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+scrollTo(0, 0);
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  const id = a.getAttribute("href").slice(1), el = id ? document.getElementById(id) : document.body;
+  if (!el) return;
+  e.preventDefault();
+  if (id === "top" || !id) scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+}));
+
 /* Curtain opens once per visit (tap to skip), then the names rise */
 const curtain = document.querySelector(".curtain");
 const begin = () => document.body.classList.add("ready");
